@@ -1,0 +1,30 @@
+/*
+ * Overlay for a generic board to add our custom I2C controller.
+ * Compile with: dtc -I dts -O dtb -o my_i2c.dtbo my_i2c.dts
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+    /* Target the root node or a specific bus (e.g., &soc) */
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            my_i2c: i2c@12340000 {
+                compatible = "test,my-i2c-ctrl";
+                reg = <0x12340000 0x100>;
+                status = "okay";
+                
+                #address-cells = <1>;
+                #size-cells = <0>;
+                
+                /* We can even define a child device here! */
+                eeprom@50 {
+                    compatible = "atmel,24c02";
+                    reg = <0x50>;
+                };
+            };
+        };
+    };
+};
